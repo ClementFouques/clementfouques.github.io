@@ -1,12 +1,294 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon nom - Présentation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prénom Nom – Portfolio BUT 2</title>
+<meta name="description" content="Portfolio de Prénom Nom, étudiant en BUT 2 : présentation personnelle et développement d'une compétence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1b3fd8; --deep:#0b1f7a; --pale:#e9efff; --grid:#dfe7fb;
+  --ink:#0b1233; --muted:#4a5778; --white:#fff;
+  --display:"Bricolage Grotesque","Arial Black",Arial,sans-serif;
+  --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.7;font-size:17px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:2px solid var(--blue)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.brand{font:800 1.15rem var(--display);color:var(--blue);text-decoration:none}
+.nav ul{display:flex;gap:6px;list-style:none;padding:0}
+.nav a.link{display:block;padding:8px 16px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
+.nav a.link:hover{background:var(--pale);color:var(--blue)}
+
+/* Accueil : papier quadrillé */
+.hero{background:
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/44px 44px;
+  padding:72px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+.name{font:800 clamp(3.4rem,10vw,8.2rem)/.9 var(--display);letter-spacing:-.045em;color:var(--blue)}
+.name span{display:block;overflow:hidden;padding-bottom:.08em}
+.name b{display:block;font-weight:800;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.name span:nth-child(2) b{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.lead{margin-top:30px;font-size:1.25rem;max-width:30ch;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--blue);transition:background .15s,color .15s}
+.btn.fill{background:var(--blue);color:var(--white)}
+.btn.fill:hover{background:var(--deep);border-color:var(--deep)}
+.btn.line{background:var(--white);color:var(--blue)}
+.btn.line:hover{background:var(--pale)}
+
+.portrait{position:relative;max-width:360px;justify-self:center;width:100%}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 28px 28px;background:var(--pale);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--blue);font-weight:600;padding:20px;position:relative;z-index:1}
+.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait::before{content:"";position:absolute;inset:0;border:3px solid var(--blue);border-radius:999px 999px 28px 28px;transform:translate(16px,16px)}
+.badge{position:absolute;z-index:2;left:-34px;bottom:34px;width:118px;height:118px}
+
+/* Titres de rubrique */
+section{padding:100px 0}
+.kicker{font:800 clamp(2.2rem,5vw,3.8rem)/1 var(--display);letter-spacing:-.03em;color:var(--blue);margin-bottom:64px}
+
+/* Rubrique 1 : questions / réponses */
+.qa{display:grid;grid-template-columns:5fr 7fr;gap:40px;padding:40px 0;border-top:2px solid var(--blue)}
+.qa h3{font:800 clamp(1.7rem,3.2vw,2.6rem)/1.05 var(--display);letter-spacing:-.025em;color:var(--ink)}
+.qa p{color:var(--muted);max-width:56ch;font-size:1.05rem}
+.qa:last-of-type{border-bottom:2px solid var(--blue)}
+
+.parcours{margin-top:88px}
+.parcours h3{font:800 1.5rem var(--display);margin-bottom:34px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:3px solid var(--blue)}
+.steps li{position:relative;padding-top:26px}
+.steps li::before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;border-radius:50%;background:var(--white);border:4px solid var(--blue)}
+.steps strong{display:block;font:800 1.15rem var(--display)}
+.steps span{color:var(--muted)}
+
+.contact{margin-top:88px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--blue);border-radius:20px;overflow:hidden}
+.contact a{padding:30px 28px;text-decoration:none;color:var(--blue);font:800 1.3rem/1.2 var(--display);border-right:2px solid var(--blue);transition:background .15s,color .15s}
+.contact a:last-child{border-right:0}
+.contact a small{display:block;font:500 .9rem var(--body);margin-top:6px;opacity:.8}
+.contact a:hover{background:var(--blue);color:var(--white)}
+
+/* Rubrique 2 : développement */
+#developpement{padding:0}
+.dev-top{background:var(--blue);color:var(--white);padding:100px 0 88px;border-radius:0 0 48px 48px}
+.dev-top .kicker{color:var(--white);margin-bottom:36px}
+.dev-top h3{font:800 clamp(1.5rem,3.4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;max-width:22ch}
+.dev-top p{margin-top:18px;max-width:60ch;color:#dbe5ff}
+.ctx{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ctx span{border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:5px 16px;font-weight:600;font-size:.92rem}
+
+.dev-list{padding:80px 0 100px}
+.legend{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+details{border-top:2px solid var(--blue)}
+details:last-of-type{border-bottom:2px solid var(--blue)}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:28px 0}
+summary::-webkit-details-marker{display:none}
+.code{font:800 clamp(1.6rem,3vw,2.3rem) var(--display);color:var(--blue);letter-spacing:-.03em;min-width:3.4em}
+.ttl{font:800 1.2rem/1.25 var(--display)}
+.ttl small{display:block;font:500 .92rem var(--body);color:var(--muted);margin-top:2px}
+.gauge{display:flex;gap:5px}
+.gauge b{width:26px;height:10px;border-radius:5px;border:2px solid var(--blue)}
+.gauge b.on{background:var(--blue)}
+summary:hover .ttl{color:var(--blue)}
+.ac-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;padding:6px 0 40px}
+.ac-body h4{font:800 1rem var(--display);color:var(--blue);margin-bottom:8px}
+.ac-body p,.ac-body li{color:var(--muted);font-size:.98rem}
+.ac-body ul{padding-left:18px}
+.critique{background:var(--pale);border-radius:16px;padding:22px 24px}
+.bilan{margin-top:64px;display:grid;grid-template-columns:5fr 7fr;gap:40px}
+.bilan h3{font:800 clamp(1.7rem,3.2vw,2.6rem)/1.05 var(--display);letter-spacing:-.025em}
+.bilan p{color:var(--muted)}
+
+footer{background:var(--ink);color:#b9c6e6;padding:34px 0;font-size:.95rem}
+footer a{color:var(--white)}
+
+@media (max-width:860px){
+  .hero .wrap,.qa,.bilan,.ac-body,.steps,.contact{grid-template-columns:1fr}
+  .hero{padding:48px 0 72px}
+  .portrait{max-width:280px;margin-left:14px}
+  section{padding:64px 0}
+  .contact a{border-right:0;border-bottom:2px solid var(--blue)}
+  .contact a:last-child{border-bottom:0}
+  summary{grid-template-columns:auto 1fr;gap:14px}
+  .gauge{grid-column:1/-1}
+  .dev-top{padding:64px 0;border-radius:0 0 32px 32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.name b{animation:none}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <h1>Bonjour, je m'appelle ...</h1>
-  <p>Voici ma présentation.</p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Prénom Nom</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a class="link" href="#presentation">Présentation</a></li>
+        <li><a class="link" href="#developpement">Développement</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="name"><span><b>Prénom</b></span><span><b>Nom</b></span></h1>
+        <p class="lead">Étudiant en BUT 2 [Ta spécialité] à l'IUT de [Ville].</p>
+        <div class="actions">
+          <a class="btn fill" href="cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+          <a class="btn line" href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener">Mon LinkedIn</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="arch">
+          <!-- Remplace par : <img src="images/photo.jpg" alt="Portrait de Prénom Nom"> -->
+          Ta photo ici
+        </div>
+        <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="BUT 2, deuxième année">
+          <defs><path id="cercle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="59" fill="#1b3fd8"/>
+          <text font-size="11" fill="#fff" font-weight="600" font-family="Arial,sans-serif"><textPath href="#cercle" textLength="268" lengthAdjust="spacing">BUT 2 Ta spécialité – IUT de Ta ville – </textPath></text>
+          <text x="60" y="69" text-anchor="middle" font-size="26" fill="#fff" font-weight="800" font-family="Arial,sans-serif">B2</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUBRIQUE 1 : PRÉSENTATION PERSONNELLE -->
+  <section id="presentation">
+    <div class="wrap">
+      <h2 class="kicker">Présentation</h2>
+
+      <div class="qa">
+        <h3>Qui suis-je ?</h3>
+        <p>[Présente-toi en 4 à 5 lignes : âge, ville, personnalité, centres d'intérêt, qualités que tu mets en avant. Reste simple et sincère.]</p>
+      </div>
+      <div class="qa">
+        <h3>Pourquoi ce parcours ?</h3>
+        <p>[Explique ce qui t'a donné envie de faire ce BUT : un déclic, une expérience, une passion. Précise ce que la formation t'a apporté jusqu'ici.]</p>
+      </div>
+      <div class="qa">
+        <h3>Quel est mon projet professionnel ?</h3>
+        <p>[Métier visé, secteur, poursuite d'études (école, licence pro, alternance) et ce que tu comptes faire pour y arriver.]</p>
+      </div>
+
+      <div class="parcours">
+        <h3>Mon parcours</h3>
+        <ol class="steps">
+          <li><strong>[Année] : Baccalauréat [Série]</strong><span>[Lycée, mention]</span></li>
+          <li><strong>2023 – 2024 : BUT 1 [Spécialité]</strong><span>[IUT de Ville, ce que tu y as appris]</span></li>
+          <li><strong>2024 – 2025 : BUT 2 [Spécialité]</strong><span>[Stage ou alternance chez Entreprise, SAE principales]</span></li>
+        </ol>
+      </div>
+
+      <div class="contact">
+        <a href="cv.pdf" target="_blank" rel="noopener">Mon CV<small>Télécharger en PDF</small></a>
+        <a href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener">Mon LinkedIn<small>Voir mon profil</small></a>
+        <a href="mailto:prenom.nom@email.fr">Me contacter<small>prenom.nom@email.fr</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUBRIQUE 2 : DÉVELOPPEMENT D'UNE COMPÉTENCE -->
+  <section id="developpement">
+    <div class="dev-top">
+      <div class="wrap">
+        <h2 class="kicker">Développement</h2>
+        <h3>[Intitulé exact de la compétence choisie]</h3>
+        <p>[Explique en 2 ou 3 phrases ce que cette compétence signifie et pourquoi tu l'as choisie.]</p>
+        <div class="ctx">
+          <span>Stage : [Entreprise]</span>
+          <span>SAE [code] : [titre]</span>
+          <span>Projet personnel : [titre]</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap dev-list">
+      <p class="legend">Chaque apprentissage critique (AC) s'ouvre sur mes réalisations, mes preuves et mon autocritique. La jauge indique le niveau d'acquisition que je m'attribue, de 1 à 4.</p>
+
+      <!-- Duplique un bloc <details> par apprentissage critique -->
+      <details open>
+        <summary>
+          <span class="code">AC 1</span>
+          <span class="ttl">[Intitulé de l'apprentissage critique]<small>Semestre [3 ou 4], [SAE ou stage concerné]</small></span>
+          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 3 sur 4"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span>
+        </summary>
+        <div class="ac-body">
+          <div>
+            <h4>Ce que j'ai réalisé</h4>
+            <p>[Contexte, ta mission, les outils et méthodes utilisés, ton rôle dans l'équipe.]</p>
+          </div>
+          <div>
+            <h4>Mes preuves</h4>
+            <ul>
+              <li><a href="preuves/rapport-sae.pdf" target="_blank" rel="noopener">Rapport de SAE (PDF)</a></li>
+              <li><a href="preuves/capture-1.png" target="_blank" rel="noopener">Capture du livrable</a></li>
+              <li>[Lien GitHub, maquette, attestation de stage…]</li>
+            </ul>
+          </div>
+          <div class="critique">
+            <h4>Mon autocritique</h4>
+            <p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement et comment tu comptes progresser.]</p>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="code">AC 2</span>
+          <span class="ttl">[Intitulé de l'apprentissage critique]<small>Semestre [3 ou 4], [SAE ou stage concerné]</small></span>
+          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+        </summary>
+        <div class="ac-body">
+          <div><h4>Ce que j'ai réalisé</h4><p>[…]</p></div>
+          <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
+          <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="code">AC 3</span>
+          <span class="ttl">[Intitulé de l'apprentissage critique]<small>Semestre [3 ou 4], [SAE ou stage concerné]</small></span>
+          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 3 sur 4"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span>
+        </summary>
+        <div class="ac-body">
+          <div><h4>Ce que j'ai réalisé</h4><p>[…]</p></div>
+          <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
+          <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
+        </div>
+      </details>
+
+      <div class="bilan">
+        <h3>Mon bilan sur cette compétence</h3>
+        <p>[Où en es-tu dans l'acquisition de cette compétence ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite ?]</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2025 Prénom Nom, portfolio BUT 2 [Spécialité], IUT de [Ville].
+    <a href="mailto:prenom.nom@email.fr">Me contacter</a>
+  </div>
+</footer>
+
 </body>
 </html>
+
