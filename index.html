@@ -113,6 +113,18 @@ summary:hover .ttl{color:var(--blue)}
 footer{background:var(--ink);color:#b9c6e6;padding:34px 0;font-size:.95rem}
 footer a{color:var(--white)}
 
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
+.tab{font:800 1.05rem var(--display);padding:10px 24px;border-radius:999px;border:2px solid var(--white);background:transparent;color:var(--white);cursor:pointer;transition:background .15s,color .15s}
+.tab:hover{background:rgba(255,255,255,.16)}
+.tab[aria-selected="true"]{background:var(--white);color:var(--blue)}
+.tab:focus-visible{outline-color:var(--white)}
+.niv{margin-top:14px;font-weight:600;color:var(--white)!important}
+.lvl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:52px 0 14px}
+.lvl:first-of-type{margin-top:0}
+.lvl span{background:var(--blue);color:var(--white);border-radius:999px;padding:3px 16px;font:800 .95rem var(--display)}
+.lvl h3{font:800 1.15rem/1.3 var(--display);color:var(--ink)}
+.note{color:var(--muted);margin-bottom:22px}
+[hidden]{display:none!important}
 @media (max-width:860px){
   .hero .wrap,.qa,.bilan,.ac-body,.steps,.contact{grid-template-columns:1fr}
   .hero{padding:48px 0 72px}
@@ -202,91 +214,265 @@ footer a{color:var(--white)}
     </div>
   </section>
 
-  <!-- RUBRIQUE 2 : DÉVELOPPEMENT D'UNE COMPÉTENCE -->
+  <!-- RUBRIQUE 2 : DÉVELOPPEMENT DES COMPÉTENCES -->
   <section id="developpement">
     <div class="dev-top">
       <div class="wrap">
         <h2 class="kicker">Développement</h2>
-        <h3>Maintenir : assurer le maintien en condition opérationnelle d'un système</h3>
-        <p>Cette compétence consiste à entretenir, dépanner et améliorer un système en communiquant de façon proactive avec les différents acteurs, tout en intégrant les nouvelles technologies et la transformation digitale. [Ajoute 1 ou 2 phrases pour expliquer pourquoi tu l'as choisie : par exemple son lien avec ton quotidien d'apprenti GTB chez Adesse.]</p>
-        <div class="ctx">
-          <span>Apprentissage : Adesse, automaticien GTB</span>
-          <span>SAE [code] : [titre]</span>
-          <span>Projet personnel : [titre, si tu en as un]</span>
+        <div class="tabs" role="tablist" aria-label="Compétences du BUT 1 et du BUT 2">
+          <button class="tab" role="tab" id="tab-concevoir" data-p="concevoir" aria-selected="false" aria-controls="intro-concevoir" tabindex="-1">Concevoir</button>
+          <button class="tab" role="tab" id="tab-verifier" data-p="verifier" aria-selected="false" aria-controls="intro-verifier" tabindex="-1">Vérifier</button>
+          <button class="tab" role="tab" id="tab-maintenir" data-p="maintenir" aria-selected="true" aria-controls="intro-maintenir" tabindex="0">Maintenir</button>
+          <button class="tab" role="tab" id="tab-implanter" data-p="implanter" aria-selected="false" aria-controls="intro-implanter" tabindex="-1">Implanter</button>
+        </div>
+        <div class="intro" role="tabpanel" id="intro-concevoir" aria-labelledby="tab-concevoir" data-panel="concevoir" hidden>
+          <h3>Concevoir la partie GEII d'un système</h3>
+          <p>Cette compétence consiste à répondre à un besoin client en adoptant une approche globale qui intègre les innovations technologiques, à produire les documents destinés au client et aux prestataires, et à communiquer de façon adaptée avec les différents acteurs. [Ajoute 1 ou 2 phrases pour dire pourquoi elle compte pour toi.]</p>
+          <div class="ctx"><span>Apprentissage : [mission chez Adesse]</span><span>SAE [code] : [titre]</span><span>Projet personnel : [titre, si tu en as un]</span></div>
+        </div>
+        <div class="intro" role="tabpanel" id="intro-verifier" aria-labelledby="tab-verifier" data-panel="verifier" hidden>
+          <h3>Vérifier la partie GEII d'un système</h3>
+          <p>Cette compétence consiste à valider un système en tenant compte de ses spécificités matérielles, réglementaires et contextuelles, en mettant en œuvre un plan d'essais, et en prenant en compte les enjeux économiques et environnementaux. [Ajoute 1 ou 2 phrases pour dire pourquoi elle compte pour toi.]</p>
+          <div class="ctx"><span>Apprentissage : [mission chez Adesse]</span><span>SAE [code] : [titre]</span><span>Projet personnel : [titre, si tu en as un]</span></div>
+        </div>
+        <div class="intro" role="tabpanel" id="intro-maintenir" aria-labelledby="tab-maintenir" data-panel="maintenir">
+          <h3>Assurer le maintien en condition opérationnelle d'un système</h3>
+          <p>Cette compétence consiste à entretenir, dépanner et améliorer un système en communiquant de façon proactive avec les différents acteurs, tout en intégrant les nouvelles technologies et la transformation digitale. [Ajoute 1 ou 2 phrases pour dire pourquoi elle compte pour toi.]</p>
+          <div class="ctx"><span>Apprentissage : Adesse, automaticien GTB</span><span>SAE [code] : [titre]</span><span>Projet personnel : [titre, si tu en as un]</span></div>
+        </div>
+        <div class="intro" role="tabpanel" id="intro-implanter" aria-labelledby="tab-implanter" data-panel="implanter" hidden>
+          <h3>Implanter un système matériel ou logiciel</h3>
+          <p>Cette compétence consiste à implanter un système en tenant compte des aspects organisationnels, en garantissant un livrable conforme aux dossiers de conception, de fabrication et aux normes, et en accompagnant le client. [Ajoute 1 ou 2 phrases pour dire pourquoi elle compte pour toi.]</p>
+          <div class="ctx"><span>Apprentissage : [mission chez Adesse]</span><span>SAE [code] : [titre]</span><span>Projet personnel : [titre, si tu en as un]</span></div>
         </div>
       </div>
     </div>
 
     <div class="wrap dev-list">
-      <p class="legend">Chaque apprentissage critique (AC) s'ouvre sur mes réalisations, mes preuves et mon autocritique. La jauge indique le niveau d'acquisition que je m'attribue, de 1 à 4.</p>
-
-      <details open>
-        <summary>
-          <span class="code">AC23.01</span>
-          <span class="ttl">Exécuter l'entretien et le contrôle d'un système en respectant une procédure<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
-          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 3 sur 4"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span>
-        </summary>
-        <div class="ac-body">
-          <div>
-            <h4>Ce que j'ai réalisé</h4>
-            <p>[Contexte, ta mission, la procédure suivie, les outils utilisés (logiciels, protocoles, appareils de mesure) et ton rôle.]</p>
+      <p class="legend">Choisis une compétence ci-dessus. Concevoir et Vérifier se travaillent dès le BUT 1 ; Maintenir et Implanter commencent en BUT 2. Chaque apprentissage critique (AC) s'ouvre sur mes réalisations, mes preuves et mon autocritique. La jauge indique le niveau d'acquisition que je m'attribue, de 1 à 4.</p>
+      <div role="tabpanel" aria-labelledby="tab-concevoir" data-panel="concevoir" hidden>
+        <div class="lvl"><span>BUT 1</span><h3>Mener une conception partielle intégrant une démarche projet</h3></div>
+        <details>
+          <summary>
+            <span class="code">AC11.01</span>
+            <span class="ttl">Produire une analyse fonctionnelle d'un système simple<small>Semestre [1 ou 2], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
           </div>
-          <div>
-            <h4>Mes preuves</h4>
-            <ul>
-              <li><a href="preuves/preuve-ac2301.pdf" target="_blank" rel="noopener">[Rapport, fiche d'intervention ou procédure (PDF)]</a></li>
-              <li>[Capture d'écran, photo d'une intervention, attestation du maître d'apprentissage…]</li>
-            </ul>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC11.02</span>
+            <span class="ttl">Réaliser un prototype pour des solutions techniques matériel et/ou logiciel<small>Semestre [1 ou 2], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
           </div>
-          <div class="critique">
-            <h4>Mon autocritique</h4>
-            <p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement et comment tu comptes progresser.]</p>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC11.03</span>
+            <span class="ttl">Rédiger un dossier de fabrication à partir d'un dossier de conception<small>Semestre [1 ou 2], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
           </div>
+        </details>
+        <div class="lvl"><span>BUT 2</span><h3>Concevoir un système en fiabilisant les solutions proposées</h3></div>
+        <details>
+          <summary>
+            <span class="code">AC21.01</span>
+            <span class="ttl">Proposer des solutions techniques liées à l'analyse fonctionnelle<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC21.02</span>
+            <span class="ttl">Dérisquer les solutions techniques retenues<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <div class="bilan">
+          <h3>Mon bilan sur « Concevoir »</h3>
+          <p>[Comment as-tu progressé sur cette compétence ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite, notamment en BUT 3 ?]</p>
         </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="code">AC23.02</span>
-          <span class="ttl">Exécuter une opération de maintenance (corrective, préventive, améliorative)<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
-          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
-        </summary>
-        <div class="ac-body">
-          <div><h4>Ce que j'ai réalisé</h4><p>[Précise le type de maintenance (corrective, préventive ou améliorative) et ce que tu as fait concrètement.]</p></div>
-          <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
-          <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-verifier" data-panel="verifier" hidden>
+        <div class="lvl"><span>BUT 1</span><h3>Effectuer les tests et mesures nécessaires à une vérification d'un système</h3></div>
+        <details>
+          <summary>
+            <span class="code">AC12.01</span>
+            <span class="ttl">Appliquer une procédure d'essais<small>Semestre [1 ou 2], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC12.02</span>
+            <span class="ttl">Identifier un dysfonctionnement<small>Semestre [1 ou 2], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC12.03</span>
+            <span class="ttl">Décrire un dysfonctionnement<small>Semestre [1 ou 2], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <div class="lvl"><span>BUT 2</span><h3>Mettre en place un protocole de tests pour valider le fonctionnement d'un système</h3></div>
+        <details>
+          <summary>
+            <span class="code">AC22.01</span>
+            <span class="ttl">Identifier les tests et mesures à mettre en place pour valider le fonctionnement d'un système<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC22.02</span>
+            <span class="ttl">Certifier le fonctionnement d'un nouvel équipement industriel<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <div class="bilan">
+          <h3>Mon bilan sur « Vérifier »</h3>
+          <p>[Comment as-tu progressé sur cette compétence ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite, notamment en BUT 3 ?]</p>
         </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="code">AC23.03</span>
-          <span class="ttl">Diagnostiquer un dysfonctionnement dans un système<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
-          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 3 sur 4"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span>
-        </summary>
-        <div class="ac-body">
-          <div><h4>Ce que j'ai réalisé</h4><p>[Décris la panne ou l'anomalie, la méthode de diagnostic et les outils employés.]</p></div>
-          <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
-          <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-maintenir" data-panel="maintenir">
+        <p class="note">Cette compétence commence en BUT 2 : il n'y a pas d'apprentissage critique en BUT 1.</p>
+        <div class="lvl"><span>BUT 2</span><h3>Intervenir sur un système pour effectuer une opération de maintenance</h3></div>
+        <details open>
+          <summary>
+            <span class="code">AC23.01</span>
+            <span class="ttl">Exécuter l'entretien et le contrôle d'un système en respectant une procédure<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, la procédure suivie, les outils utilisés (logiciels, protocoles, appareils de mesure) et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC23.02</span>
+            <span class="ttl">Exécuter une opération de maintenance (corrective, préventive, améliorative)<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Précise le type de maintenance (corrective, préventive ou améliorative) et ce que tu as fait concrètement.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC23.03</span>
+            <span class="ttl">Diagnostiquer un dysfonctionnement dans un système<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Décris la panne ou l'anomalie, la méthode de diagnostic et les outils employés.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC23.04</span>
+            <span class="ttl">Identifier la cause racine du dysfonctionnement<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Explique comment tu es remonté de l'effet observé jusqu'à la cause réelle, et ce qui a été corrigé.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <div class="bilan">
+          <h3>Mon bilan sur « Maintenir »</h3>
+          <p>[Comment as-tu progressé sur cette compétence ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite, notamment en BUT 3 ?]</p>
         </div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="code">AC23.04</span>
-          <span class="ttl">Identifier la cause racine du dysfonctionnement<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
-          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
-        </summary>
-        <div class="ac-body">
-          <div><h4>Ce que j'ai réalisé</h4><p>[Explique comment tu es remonté de l'effet observé jusqu'à la cause réelle, et ce qui a été corrigé.]</p></div>
-          <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
-          <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
+      </div>
+      <div role="tabpanel" aria-labelledby="tab-implanter" data-panel="implanter" hidden>
+        <p class="note">Cette compétence commence en BUT 2 : il n'y a pas d'apprentissage critique en BUT 1.</p>
+        <div class="lvl"><span>BUT 2</span><h3>Réaliser un système en mettant en place une démarche qualité en conformité avec le dossier de fabrication</h3></div>
+        <details>
+          <summary>
+            <span class="code">AC24.01ESE</span>
+            <span class="ttl">Appliquer une procédure de fabrication pour implanter les composants matériels et/ou logiciels dans un système<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <span class="code">AC24.02ESE</span>
+            <span class="ttl">Évaluer la conformité du système<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+            <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+          </summary>
+          <div class="ac-body">
+            <div><h4>Ce que j'ai réalisé</h4><p>[Contexte, ta mission, les outils utilisés et ton rôle.]</p></div>
+            <div><h4>Mes preuves</h4><ul><li>[Rapport, capture d'écran, fiche d'intervention, attestation du maître d'apprentissage…]</li></ul></div>
+            <div class="critique"><h4>Mon autocritique</h4><p>[Ce qui a bien fonctionné, ce qui a posé problème, ce que tu referais autrement.]</p></div>
+          </div>
+        </details>
+        <div class="bilan">
+          <h3>Mon bilan sur « Implanter »</h3>
+          <p>[Comment as-tu progressé sur cette compétence ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite, notamment en BUT 3 ?]</p>
         </div>
-      </details>
-
-      <div class="bilan">
-        <h3>Mon bilan sur cette compétence</h3>
-        <p>[Où en es-tu dans l'acquisition de la compétence « Maintenir » ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite, notamment en BUT 3 ?]</p>
       </div>
     </div>
   </section>
@@ -299,5 +485,21 @@ footer a{color:var(--white)}
   </div>
 </footer>
 
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id,focus){
+    tabs.forEach(function(t){var on=t.dataset.p===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+    [].forEach.call(document.querySelectorAll('[data-panel]'),function(p){p.hidden=p.dataset.panel!==id;});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.dataset.p);});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;
+      if(n>=0){e.preventDefault();show(tabs[(n+tabs.length)%tabs.length].dataset.p,true);}
+    });
+  });
+})();
+</script>
 </body>
 </html>
