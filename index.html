@@ -51,7 +51,7 @@ a{color:var(--blue)}
 
 .portrait{position:relative;max-width:360px;justify-self:center;width:100%}
 .arch{aspect-ratio:3/4;border-radius:999px 999px 28px 28px;background:var(--pale);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--blue);font-weight:600;padding:20px;position:relative;z-index:1}
-.arch img{width:100%;height:100%;object-fit:cover;display:block}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .portrait::before{content:"";position:absolute;inset:0;border:3px solid var(--blue);border-radius:999px 999px 28px 28px;transform:translate(16px,16px)}
 .badge{position:absolute;z-index:2;left:-34px;bottom:34px;width:118px;height:118px}
 
