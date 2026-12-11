@@ -74,7 +74,7 @@ section{padding:100px 0}
 .steps span{color:var(--muted)}
 
 .contact{margin-top:88px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--blue);border-radius:20px;overflow:hidden}
-.contact a{padding:30px 28px;text-decoration:none;color:var(--blue);font:800 1.3rem/1.2 var(--display);border-right:2px solid var(--blue);transition:background .15s,color .15s}
+.contact a{padding:30px 28px;text-decoration:none;color:var(--blue);font:800 1.3rem/1.2 var(--display);border-right:2px solid var(--blue);transition:background .15s,color .15s;overflow-wrap:anywhere}
 .contact a:last-child{border-right:0}
 .contact a small{display:block;font:500 .9rem var(--body);margin-top:6px;opacity:.8}
 .contact a:hover{background:var(--blue);color:var(--white)}
@@ -84,17 +84,17 @@ section{padding:100px 0}
 .dev-top{background:var(--blue);color:var(--white);padding:100px 0 88px;border-radius:0 0 48px 48px}
 .dev-top .kicker{color:var(--white);margin-bottom:36px}
 .dev-top h3{font:800 clamp(1.5rem,3.4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;max-width:22ch}
-.dev-top p{margin-top:18px;max-width:60ch;color:#dbe5ff}
+.dev-top p{margin-top:18px;max-width:62ch;color:#dbe5ff}
 .ctx{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .ctx span{border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:5px 16px;font-weight:600;font-size:.92rem}
 
 .dev-list{padding:80px 0 100px}
-.legend{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.legend{color:var(--muted);font-size:.95rem;margin-bottom:22px;max-width:70ch}
 details{border-top:2px solid var(--blue)}
 details:last-of-type{border-bottom:2px solid var(--blue)}
 summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:28px 0}
 summary::-webkit-details-marker{display:none}
-.code{font:800 clamp(1.6rem,3vw,2.3rem) var(--display);color:var(--blue);letter-spacing:-.03em;min-width:3.4em}
+.code{font:800 clamp(1.3rem,2.4vw,1.8rem) var(--display);color:var(--blue);letter-spacing:-.03em;min-width:4.6em}
 .ttl{font:800 1.2rem/1.25 var(--display)}
 .ttl small{display:block;font:500 .92rem var(--body);color:var(--muted);margin-top:2px}
 .gauge{display:flex;gap:5px}
@@ -155,10 +155,9 @@ footer a{color:var(--white)}
       </div>
       <div class="portrait">
         <div class="arch">
-          <!-- Remplace par : <img src="images/photo.jpg" alt="Portrait de Prénom Nom"> -->
           <img src="IMG_0393.jpeg" alt="Portrait de Clément Fouques">
         </div>
-        <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="BUT 2, deuxième année">
+        <svg class="badge" viewBox="0 0 120 120" role="img" aria-label="BUT 2 GEII, IUT de Montpellier">
           <defs><path id="cercle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
           <circle cx="60" cy="60" r="59" fill="#1b3fd8"/>
           <text font-size="11" fill="#fff" font-weight="600" font-family="Arial,sans-serif"><textPath href="#cercle" textLength="268" lengthAdjust="spacing">BUT 2 – IUT de Montpellier – </textPath></text>
@@ -175,29 +174,29 @@ footer a{color:var(--white)}
 
       <div class="qa">
         <h3>Qui suis-je ?</h3>
-        <p>Curieux, créatif et sûr de moi, je me donne toujours à fond pour atteindre mes objectifs qu'ils soient personnels, professionnels ou universitaires. J'aime être au contact des gens c'est pourquoi j'apprécie tout particulièrement la pratique de sports collectifs. J'ai également une passion pour la musique que j'écoute autant que je produit. </p>
+        <p>Curieux, créatif et sûr de moi, je me donne toujours à fond pour atteindre mes objectifs, qu'ils soient personnels, professionnels ou universitaires. J'aime être au contact des gens, c'est pourquoi j'apprécie tout particulièrement la pratique de sports collectifs. J'ai également une passion pour la musique, que j'écoute autant que je produis.</p>
       </div>
       <div class="qa">
         <h3>Pourquoi ce parcours ?</h3>
-        <p>Ayant toujours été passionné par les sciences et les nouvelles technologies, j'ai cherché à suivre une formation qui me permettrait de découvrir et de développer des systèmes électroniques complexes. Après quelques recherches sur internet je suis tombé sur le BUT Génie Électrique et Informatique Industrielle qui m'a paru parfait pour ce que je voulais faire.</p>
+        <p>Ayant toujours été passionné par les sciences et les nouvelles technologies, j'ai cherché à suivre une formation qui me permettrait de découvrir et de développer des systèmes électroniques complexes. Après quelques recherches sur internet, je suis tombé sur le BUT Génie Électrique et Informatique Industrielle, qui m'a paru parfait pour ce que je voulais faire.</p>
       </div>
       <div class="qa">
         <h3>Quel est mon projet professionnel ?</h3>
-        <p>Je suis actuellement apprenti Automaticien GTB (Gestion Technique de Batiment) chez Adesse et j'apprend en parallèle à mes études à automatiser des systèmes de CVC, de lumières, de traitement d'eau et d'occultants au sein de batiments au moyen de nombreux outils logiciels et protocoles de communication.</p>
+        <p>Je suis actuellement apprenti automaticien GTB (Gestion Technique du Bâtiment) chez Adesse. J'apprends, en parallèle de mes études, à automatiser des systèmes de CVC, d'éclairage, de traitement d'eau et d'occultants au sein de bâtiments, grâce à de nombreux outils logiciels et protocoles de communication.</p>
       </div>
 
       <div class="parcours">
         <h3>Mon parcours</h3>
         <ol class="steps">
-          <li><strong>2024 : Baccalauréat Général Sciences de l'Ingénieur - Mathématiques</strong><span>Lycée Auguste Loubatières, Mention Bien</span></li>
+          <li><strong>2024 : Baccalauréat Général Sciences de l'Ingénieur - Mathématiques</strong><span>Lycée Auguste Loubatières, mention Bien</span></li>
           <li><strong>2023 – 2024 : BUT 1 GEII</strong><span>IUT de Montpellier - Concevoir, Vérifier</span></li>
-          <li><strong>2024 – 2025 : BUT 2 GEII ESE</strong><span>Apprenti Automaticien chez Adesse - Concevoir, Vérifier, Maintenir</span></li>
+          <li><strong>2024 – 2025 : BUT 2 GEII ESE</strong><span>Apprenti automaticien chez Adesse - Concevoir, Vérifier, Maintenir</span></li>
         </ol>
       </div>
 
       <div class="contact">
         <a href="cv.pdf" target="_blank" rel="noopener">Mon CV<small>Télécharger en PDF</small></a>
-        <a href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener">Mon LinkedIn<small>Voir mon profil</small></a>
+        <a href="https://www.linkedin.com/in/clément-fouques" target="_blank" rel="noopener">Mon LinkedIn<small>Voir mon profil</small></a>
         <a href="mailto:clement.fouques@etu.umontpellier.fr">Me contacter<small>clement.fouques@etu.umontpellier.fr</small></a>
       </div>
     </div>
@@ -208,12 +207,12 @@ footer a{color:var(--white)}
     <div class="dev-top">
       <div class="wrap">
         <h2 class="kicker">Développement</h2>
-        <h3>[Intitulé exact de la compétence choisie]</h3>
-        <p>[Explique en 2 ou 3 phrases ce que cette compétence signifie et pourquoi tu l'as choisie.]</p>
+        <h3>Maintenir : assurer le maintien en condition opérationnelle d'un système</h3>
+        <p>Cette compétence consiste à entretenir, dépanner et améliorer un système en communiquant de façon proactive avec les différents acteurs, tout en intégrant les nouvelles technologies et la transformation digitale. [Ajoute 1 ou 2 phrases pour expliquer pourquoi tu l'as choisie : par exemple son lien avec ton quotidien d'apprenti GTB chez Adesse.]</p>
         <div class="ctx">
-          <span>Stage : [Entreprise]</span>
+          <span>Apprentissage : Adesse, automaticien GTB</span>
           <span>SAE [code] : [titre]</span>
-          <span>Projet personnel : [titre]</span>
+          <span>Projet personnel : [titre, si tu en as un]</span>
         </div>
       </div>
     </div>
@@ -221,24 +220,22 @@ footer a{color:var(--white)}
     <div class="wrap dev-list">
       <p class="legend">Chaque apprentissage critique (AC) s'ouvre sur mes réalisations, mes preuves et mon autocritique. La jauge indique le niveau d'acquisition que je m'attribue, de 1 à 4.</p>
 
-      <!-- Duplique un bloc <details> par apprentissage critique -->
       <details open>
         <summary>
-          <span class="code">AC 1</span>
-          <span class="ttl">[Intitulé de l'apprentissage critique]<small>Semestre [3 ou 4], [SAE ou stage concerné]</small></span>
+          <span class="code">AC23.01</span>
+          <span class="ttl">Exécuter l'entretien et le contrôle d'un système en respectant une procédure<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
           <span class="gauge" role="img" aria-label="Niveau d'acquisition : 3 sur 4"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span>
         </summary>
         <div class="ac-body">
           <div>
             <h4>Ce que j'ai réalisé</h4>
-            <p>[Contexte, ta mission, les outils et méthodes utilisés, ton rôle dans l'équipe.]</p>
+            <p>[Contexte, ta mission, la procédure suivie, les outils utilisés (logiciels, protocoles, appareils de mesure) et ton rôle.]</p>
           </div>
           <div>
             <h4>Mes preuves</h4>
             <ul>
-              <li><a href="preuves/rapport-sae.pdf" target="_blank" rel="noopener">Rapport de SAE (PDF)</a></li>
-              <li><a href="preuves/capture-1.png" target="_blank" rel="noopener">Capture du livrable</a></li>
-              <li>[Lien GitHub, maquette, attestation de stage…]</li>
+              <li><a href="preuves/preuve-ac2301.pdf" target="_blank" rel="noopener">[Rapport, fiche d'intervention ou procédure (PDF)]</a></li>
+              <li>[Capture d'écran, photo d'une intervention, attestation du maître d'apprentissage…]</li>
             </ul>
           </div>
           <div class="critique">
@@ -250,12 +247,12 @@ footer a{color:var(--white)}
 
       <details>
         <summary>
-          <span class="code">AC 2</span>
-          <span class="ttl">[Intitulé de l'apprentissage critique]<small>Semestre [3 ou 4], [SAE ou stage concerné]</small></span>
+          <span class="code">AC23.02</span>
+          <span class="ttl">Exécuter une opération de maintenance (corrective, préventive, améliorative)<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
           <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
         </summary>
         <div class="ac-body">
-          <div><h4>Ce que j'ai réalisé</h4><p>[…]</p></div>
+          <div><h4>Ce que j'ai réalisé</h4><p>[Précise le type de maintenance (corrective, préventive ou améliorative) et ce que tu as fait concrètement.]</p></div>
           <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
           <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
         </div>
@@ -263,12 +260,25 @@ footer a{color:var(--white)}
 
       <details>
         <summary>
-          <span class="code">AC 3</span>
-          <span class="ttl">[Intitulé de l'apprentissage critique]<small>Semestre [3 ou 4], [SAE ou stage concerné]</small></span>
+          <span class="code">AC23.03</span>
+          <span class="ttl">Diagnostiquer un dysfonctionnement dans un système<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
           <span class="gauge" role="img" aria-label="Niveau d'acquisition : 3 sur 4"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></span>
         </summary>
         <div class="ac-body">
-          <div><h4>Ce que j'ai réalisé</h4><p>[…]</p></div>
+          <div><h4>Ce que j'ai réalisé</h4><p>[Décris la panne ou l'anomalie, la méthode de diagnostic et les outils employés.]</p></div>
+          <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
+          <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="code">AC23.04</span>
+          <span class="ttl">Identifier la cause racine du dysfonctionnement<small>Semestre [3 ou 4], [SAE ou apprentissage concerné]</small></span>
+          <span class="gauge" role="img" aria-label="Niveau d'acquisition : 2 sur 4"><b class="on"></b><b class="on"></b><b></b><b></b></span>
+        </summary>
+        <div class="ac-body">
+          <div><h4>Ce que j'ai réalisé</h4><p>[Explique comment tu es remonté de l'effet observé jusqu'à la cause réelle, et ce qui a été corrigé.]</p></div>
           <div><h4>Mes preuves</h4><ul><li>[…]</li></ul></div>
           <div class="critique"><h4>Mon autocritique</h4><p>[…]</p></div>
         </div>
@@ -276,7 +286,7 @@ footer a{color:var(--white)}
 
       <div class="bilan">
         <h3>Mon bilan sur cette compétence</h3>
-        <p>[Où en es-tu dans l'acquisition de cette compétence ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite ?]</p>
+        <p>[Où en es-tu dans l'acquisition de la compétence « Maintenir » ? Quels sont tes points forts, tes axes de progrès et tes objectifs pour la suite, notamment en BUT 3 ?]</p>
       </div>
     </div>
   </section>
@@ -284,11 +294,10 @@ footer a{color:var(--white)}
 
 <footer>
   <div class="wrap">
-    © 2025 Prénom Nom, portfolio BUT 2 [Spécialité], IUT de [Ville].
-    <a href="mailto:prenom.nom@email.fr">Me contacter</a>
+    © 2025 Clément Fouques, portfolio BUT 2 GEII Électronique et systèmes embarqués, IUT de Montpellier.
+    <a href="mailto:clement.fouques@etu.umontpellier.fr">Me contacter</a>
   </div>
 </footer>
 
 </body>
 </html>
-
